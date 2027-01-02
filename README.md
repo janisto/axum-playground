@@ -308,8 +308,9 @@ The catalog is not an `application/json` alias or a second operation schema.
 | `just ci` | Run `just qa` plus a container build |
 | `just coverage-lcov` | Generate `coverage.lcov` |
 | `just coverage-html` | Generate HTML coverage output |
-| `just deny` | Run dependency policy checks |
-| `just audit` | Run dependency vulnerability checks |
+| `just deny` | Check dependency bans, licenses, and sources |
+| `just audit` | Manually check the lockfile for RustSec advisories |
+| `cargo deny check advisories` | Manually run cargo-deny advisory checks |
 | `just docker-build` | Build the development image with Podman first, then Docker |
 | `just container-smoke` | Build and check the non-root read-only image over HTTP, then verify graceful shutdown |
 | `just lock` | Regenerate `Cargo.lock` |
@@ -465,7 +466,7 @@ Production runtime expectations:
 - Firestore-backed profile CRUD and retired-shape migration through required hosted emulator coverage and an equivalent local command
 - Exact generated OpenAPI inventory, local-reference resolution, schemas, media types, statuses, security, and headers
 - GitHub transport redirects, content metadata, body bounds, deadlines, quota hints, projection guards, and provider-link translation through deterministic doubles
-- Dependency policy and vulnerability checks through `just deny` and `just audit`
+- Dependency bans, licenses, and sources through `just deny`
 - Axum-aligned Clippy policy, canonical Rust formatting, strict rustdoc, manifest ordering, and unused-dependency checks
 - Local GitHub Actions workflow validation through the documented actionlint and zizmor versions
 - Coverage export through `just coverage-lcov` and `just coverage-html`

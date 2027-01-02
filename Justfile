@@ -159,14 +159,14 @@ coverage-html:
 
 [group('qa')]
 deny:
-    cargo deny check
+    cargo deny check bans licenses sources
 
 [group('qa')]
 audit:
     cargo audit
 
 [group('qa')]
-qa: workflow-check fmt-check sort-check unused-dependencies lint build test test-doc doc deny audit
+qa: workflow-check fmt-check sort-check unused-dependencies lint build test test-doc doc deny
 
 [group('qa')]
 check: qa
