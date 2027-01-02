@@ -129,11 +129,15 @@ deployment examples project-agnostic and do not deploy on pushes, PRs, or merges
   pedantic zizmor scan in plain mode; do not add SARIF uploads or security-event
   write permissions. Keep scanners independent of language quality checks.
 - Keep Dependabot security alerts and automated security updates disabled;
-  retain scheduled version updates and native audits. Do not add replacement
-  alert bots or repeat unchanged upstream triage. Keep auto-merge limited to
+  retain scheduled version updates. Do not add replacement alert bots or repeat
+  unchanged upstream triage. Keep auto-merge limited to
   verified Dependabot minor/patch updates behind required checks; do not add
   duplicate package filters, state queries, enablement triggers, or revocation
   machinery. Handle old PR cleanup once.
+- Run advisory scans manually with `just audit` and `cargo deny check advisories`.
+  Keep them out of GitHub Actions, including recipes invoked by workflows.
+  RustSec findings can block unrelated Dependabot minor and patch fixes. Keep
+  crate bans, license checks, and source checks in CI.
 - Reference GitHub Actions by explicit full release tags such as
   `owner/action@v1.2.3`, not full commit SHAs or floating major-version tags.
   Dependabot updates those release tags.
